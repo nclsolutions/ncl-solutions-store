@@ -853,6 +853,34 @@ document.addEventListener("keydown", (event) => {
 
 renderCart();
 
+const promotionModal = document.querySelector("#promotion-modal");
+const promotionModalClose = document.querySelector("#promotion-modal-close");
+const promotionModalLink = document.querySelector("#promotion-modal-link");
+if (promotionModal && promotionModalClose && promotionModalLink) {
+  const promotionDismissedKey = "ncl-christmas-promotion-dismissed";
+  const dismissPromotion = () => {
+    promotionModal.hidden = true;
+    document.body.classList.remove("promotion-modal-open");
+    sessionStorage.setItem(promotionDismissedKey, "true");
+  };
+
+  if (sessionStorage.getItem(promotionDismissedKey) === "true") {
+    promotionModal.hidden = true;
+  } else {
+    document.body.classList.add("promotion-modal-open");
+    promotionModalClose.focus();
+  }
+
+  promotionModalClose.addEventListener("click", dismissPromotion);
+  promotionModalLink.addEventListener("click", dismissPromotion);
+  promotionModal.addEventListener("click", (event) => {
+    if (event.target === promotionModal) dismissPromotion();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !promotionModal.hidden) dismissPromotion();
+  });
+}
+
 const snowfall = document.querySelector("#snowfall");
 if (snowfall) {
   const snowflakeCount = window.matchMedia("(max-width: 560px)").matches ? 35 : 55;
