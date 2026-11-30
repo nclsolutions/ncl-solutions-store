@@ -857,7 +857,7 @@ const promotionModal = document.querySelector("#promotion-modal");
 const promotionModalClose = document.querySelector("#promotion-modal-close");
 const promotionModalLink = document.querySelector("#promotion-modal-link");
 const promotionDeadline = new Date("2026-12-31T00:00:00+05:30").getTime();
-const promotionDismissedKey = "ncl-christmas-promotion-dismissed";
+const promotionDismissedKey = "ncl-christmas-promotion-dismissed-2026-12";
 if (promotionModal && promotionModalClose && promotionModalLink) {
   const dismissPromotion = () => {
     promotionModal.hidden = true;
