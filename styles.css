@@ -60,6 +60,40 @@ body {
   max-width: min(84vw, 1000px);
   max-height: calc(100dvh - 48px);
 }
+.promotion-countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.promotion-countdown-label {
+  color: #f2d879;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.promotion-countdown-units {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.promotion-countdown-units > span {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+.promotion-countdown-units strong {
+  font-size: 12px;
+  font-weight: 800;
+}
+.promotion-countdown-units small {
+  color: #d3d8df;
+  font-size: 9px;
+}
 .promotion-modal-link {
   display: block;
   overflow: hidden;
@@ -101,6 +135,14 @@ body.promotion-modal-open { overflow: hidden; }
 @media (max-width: 560px) {
   .promotion-modal { padding: 18px; }
   .promotion-modal-dialog { max-width: 88vw; }
+  .promotion-countdown {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 6px 6px 8px;
+  }
+  .promotion-countdown-units { gap: 7px; }
+  .promotion-countdown-units strong { font-size: 11px; }
+  .promotion-countdown-units small { font-size: 8px; }
   .promotion-modal-link img {
     max-width: 88vw;
     max-height: calc(100dvh - 40px);

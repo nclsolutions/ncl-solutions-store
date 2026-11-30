@@ -8,13 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=christmas-promo-modal-3">
+  <link rel="stylesheet" href="styles.css?v=christmas-promo-modal-4">
 </head>
 <body>
   <div class="snowfall" id="snowfall" aria-hidden="true"></div>
   <div class="promotion-modal" id="promotion-modal" role="dialog" aria-modal="true" aria-label="NCL Solutions Christmas promotion">
     <div class="promotion-modal-dialog">
       <button class="promotion-modal-close" id="promotion-modal-close" type="button" aria-label="Close promotion">×</button>
+      <div class="promotion-countdown" id="promotion-countdown" role="timer" aria-label="Time remaining for this offer">
+        <span class="promotion-countdown-label">Offer ends in</span>
+        <span class="promotion-countdown-units">
+          <span><strong id="promotion-days">--</strong><small>days</small></span>
+          <span><strong id="promotion-hours">--</strong><small>hours</small></span>
+          <span><strong id="promotion-minutes">--</strong><small>minutes</small></span>
+          <span><strong id="promotion-seconds">--</strong><small>seconds</small></span>
+        </span>
+      </div>
       <a class="promotion-modal-link" id="promotion-modal-link" href="https://nclsolutions.github.io/ncl-solutions-store/" aria-label="Visit the NCL Solutions online store">
         <img src="assets/christmas-promo.jpg" alt="NCL Solutions Christmas promotion - shop online">
       </a>
@@ -392,6 +401,6 @@
   </aside>
   <div class="cart-backdrop" id="cart-backdrop" hidden></div>
   <script src="supabase-config.js?v=snow-heavy-7"></script>
-  <script src="script.js?v=christmas-promo-modal-1"></script>
+  <script src="script.js?v=christmas-promo-modal-4"></script>
 </body>
 </html>

@@ -856,15 +856,16 @@ renderCart();
 const promotionModal = document.querySelector("#promotion-modal");
 const promotionModalClose = document.querySelector("#promotion-modal-close");
 const promotionModalLink = document.querySelector("#promotion-modal-link");
+const promotionDeadline = new Date("2026-12-31T00:00:00+05:30").getTime();
+const promotionDismissedKey = "ncl-christmas-promotion-dismissed";
 if (promotionModal && promotionModalClose && promotionModalLink) {
-  const promotionDismissedKey = "ncl-christmas-promotion-dismissed";
   const dismissPromotion = () => {
     promotionModal.hidden = true;
     document.body.classList.remove("promotion-modal-open");
     sessionStorage.setItem(promotionDismissedKey, "true");
   };
 
-  if (sessionStorage.getItem(promotionDismissedKey) === "true") {
+  if (Date.now() >= promotionDeadline || sessionStorage.getItem(promotionDismissedKey) === "true") {
     promotionModal.hidden = true;
   } else {
     document.body.classList.add("promotion-modal-open");
@@ -897,3 +898,48 @@ if (snowfall) {
     snowfall.appendChild(flake);
   }
 }
+
+const promotionCountdown = document.querySelector("#promotion-countdown");
+const countdownDays = document.querySelector("#promotion-days");
+const countdownHours = document.querySelector("#promotion-hours");
+const countdownMinutes = document.querySelector("#promotion-minutes");
+const countdownSeconds = document.querySelector("#promotion-seconds");
+let promotionCountdownInterval = null;
+
+const expirePromotion = () => {
+  if (promotionModal) promotionModal.hidden = true;
+  if (promotionCountdown) promotionCountdown.hidden = true;
+  document.body.classList.remove("promotion-modal-open");
+  if (snowfall) {
+    snowfall.replaceChildren();
+    snowfall.hidden = true;
+  }
+  if (promotionCountdownInterval !== null) {
+    window.clearInterval(promotionCountdownInterval);
+  }
+};
+
+const updatePromotionCountdown = () => {
+  const remainingMilliseconds = promotionDeadline - Date.now();
+  if (remainingMilliseconds <= 0) {
+    expirePromotion();
+    return;
+  }
+
+  const remainingSeconds = Math.ceil(remainingMilliseconds / 1000);
+  const days = Math.floor(remainingSeconds / 86400);
+  const hours = Math.floor((remainingSeconds % 86400) / 3600);
+  const minutes = Math.floor((remainingSeconds % 3600) / 60);
+  const seconds = remainingSeconds % 60;
+
+  if (countdownDays) countdownDays.textContent = String(days);
+  if (countdownHours) countdownHours.textContent = String(hours).padStart(2, "0");
+  if (countdownMinutes) countdownMinutes.textContent = String(minutes).padStart(2, "0");
+  if (countdownSeconds) countdownSeconds.textContent = String(seconds).padStart(2, "0");
+};
+
+updatePromotionCountdown();
+if (Date.now() < promotionDeadline) {
+  promotionCountdownInterval = window.setInterval(updatePromotionCountdown, 1000);
+}
+window.addEventListener("focus", updatePromotionCountdown);
