@@ -92,10 +92,10 @@
             <h3>Cases &amp; Covers</h3>
             <p class="category-description">Browse back covers for your phone</p>
           </article>
-          <article class="category-card">
+          <article class="category-card category-card-interactive" id="chargers-power-category" role="button" tabindex="0" aria-controls="chargers-power-products" aria-expanded="false">
             <img src="assets/chargers.jpg" alt="" loading="lazy">
             <h3>Chargers &amp; Power</h3>
-            <p class="category-description">Stay powered wherever you go</p>
+            <p class="category-description">Tap to browse chargers, cables and power banks</p>
           </article>
           <article class="category-card">
             <img src="assets/audio-earbuds.webp" alt="" loading="lazy">
@@ -269,6 +269,50 @@
             </div>
             <p class="product-specification">Browse a broad selection of phone models sold in Sri Lanka. Cover prices are LKR 500–1,000; message us to confirm compatibility and availability.</p>
             <div class="product-grid" id="case-product-grid"></div>
+          </div>
+        </section>
+        <section class="product-results" id="chargers-power-products" aria-labelledby="chargers-power-products-heading" hidden>
+          <div class="product-results-heading">
+            <div>
+              <p class="categories-eyebrow">CHARGERS &amp; POWER</p>
+              <h3 id="chargers-power-products-heading">Choose a product category</h3>
+            </div>
+            <button class="product-results-close" id="close-chargers-power" type="button">Close</button>
+          </div>
+          <div class="charger-type-list" id="charger-type-list" aria-label="Charger and power product categories">
+            <button class="phone-brand-button charger-type-button" type="button" data-accessory-type="Charger" aria-controls="charger-brand-panel" aria-expanded="false">Charger</button>
+            <button class="phone-brand-button charger-type-button" type="button" data-accessory-type="Cable" aria-controls="charger-brand-panel" aria-expanded="false">Cable</button>
+            <button class="phone-brand-button charger-type-button" type="button" data-accessory-type="Power Bank" aria-controls="charger-brand-panel" aria-expanded="false">Power Bank</button>
+          </div>
+          <div class="charger-brand-panel" id="charger-brand-panel" hidden>
+            <div class="charger-subheading">
+              <button class="brand-products-back" id="back-to-charger-types" type="button">All categories</button>
+              <h4 id="charger-brand-heading"></h4>
+            </div>
+            <div class="charger-brand-list" id="charger-brand-list" aria-label="OMS brand">
+              <button class="charger-brand-button" type="button" data-accessory-brand="OMS" aria-controls="charger-brand-products" aria-expanded="false">
+                <img src="assets/oms-logo.png" alt="">
+                <span>OMS</span>
+              </button>
+            </div>
+          </div>
+          <div class="brand-products" id="charger-brand-products" hidden>
+            <div class="charger-subheading">
+              <button class="brand-products-back" id="back-to-charger-brands" type="button">All brands</button>
+              <h4 id="charger-product-heading"></h4>
+            </div>
+            <p class="brand-empty" id="charger-brand-empty" hidden></p>
+            <div class="product-grid" id="charger-product-grid">
+              <article class="product-card accessory-product-card" data-brand="OMS" data-accessory-type="Charger">
+                <img src="assets/oms-dual-port-fast-charger.jpg" alt="OMS OM425 Dual-Port Fast Charger">
+                <div class="product-card-details">
+                  <p class="product-card-eyebrow">OMS</p>
+                  <h4>OM425 Dual-Port Fast Charger – 25 W Max</h4>
+                  <p class="product-price">LKR 2,500</p>
+                  <button class="product-add-button" data-product-id="oms-om425-charger" type="button">Add to cart</button>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
       </div>

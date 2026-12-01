@@ -5,8 +5,11 @@ const smartPhonesCategory = document.querySelector("#smart-phones-category");
 const smartPhonesProducts = document.querySelector("#smart-phones-products");
 const casesCoversCategory = document.querySelector("#cases-covers-category");
 const casesCoversProducts = document.querySelector("#cases-covers-products");
+const chargersPowerCategory = document.querySelector("#chargers-power-category");
+const chargersPowerProducts = document.querySelector("#chargers-power-products");
 const closeSmartPhonesButton = document.querySelector("#close-smart-phones");
 const closeCasesCoversButton = document.querySelector("#close-cases-covers");
+const closeChargersPowerButton = document.querySelector("#close-chargers-power");
 const phoneBrandList = document.querySelector("#phone-brand-list");
 const phoneBrandButtons = Array.from(phoneBrandList.querySelectorAll(".phone-brand-button"));
 const brandProducts = document.querySelector("#brand-products");
@@ -20,9 +23,23 @@ const caseBrandProducts = document.querySelector("#case-brand-products");
 const selectedCaseBrandHeading = document.querySelector("#selected-case-brand-heading");
 const caseProductGrid = document.querySelector("#case-product-grid");
 const backToCaseBrandsButton = document.querySelector("#back-to-case-brands");
+const chargerTypeList = document.querySelector("#charger-type-list");
+const chargerBrandPanel = document.querySelector("#charger-brand-panel");
+const chargerBrandHeading = document.querySelector("#charger-brand-heading");
+const chargerBrandList = document.querySelector("#charger-brand-list");
+const chargerBrandButtons = Array.from(chargerBrandList.querySelectorAll(".charger-brand-button"));
+const chargerBrandProducts = document.querySelector("#charger-brand-products");
+const chargerProductHeading = document.querySelector("#charger-product-heading");
+const chargerBrandEmpty = document.querySelector("#charger-brand-empty");
+const chargerProductGrid = document.querySelector("#charger-product-grid");
+const chargerProductCards = Array.from(chargerProductGrid.querySelectorAll(".product-card"));
+const backToChargerTypesButton = document.querySelector("#back-to-charger-types");
+const backToChargerBrandsButton = document.querySelector("#back-to-charger-brands");
 const productAddButtons = Array.from(document.querySelectorAll("button.product-add-button"));
 let selectedBrandButton = null;
 let selectedCaseBrandButton = null;
+let selectedAccessoryBrandButton = null;
+let selectedAccessoryType = "";
 
 if (!categorySearch || !categoryGrid || !emptyMessage) {
   throw new Error("Category search elements are required.");
@@ -293,6 +310,31 @@ function setCasesCoversOpen(isOpen) {
   }
 }
 
+function resetAccessorySelection() {
+  chargerTypeList.hidden = false;
+  chargerTypeList.querySelectorAll(".charger-type-button").forEach((button) => {
+    button.setAttribute("aria-expanded", "false");
+  });
+  chargerBrandPanel.hidden = true;
+  chargerBrandProducts.hidden = true;
+  chargerBrandEmpty.hidden = true;
+  chargerProductGrid.hidden = false;
+  chargerBrandHeading.textContent = "";
+  chargerProductHeading.textContent = "";
+  chargerBrandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+  selectedAccessoryBrandButton = null;
+  selectedAccessoryType = "";
+}
+
+function setChargersPowerOpen(isOpen) {
+  resetAccessorySelection();
+  chargersPowerProducts.hidden = !isOpen;
+  chargersPowerCategory.setAttribute("aria-expanded", String(isOpen));
+  if (isOpen) {
+    chargersPowerProducts.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
 categorySearch.addEventListener("input", () => {
   const query = categorySearch.value.trim().toLowerCase().replace(/\s+/g, " ");
   let visibleCategoryCount = 0;
@@ -318,6 +360,14 @@ categorySearch.addEventListener("input", () => {
     const matches = Boolean(query) && productDetails.includes(query);
     card.hidden = Boolean(query) && !matches;
     if (matches) matchingCaseProductCount += 1;
+  });
+
+  let matchingAccessoryProductCount = 0;
+  chargerProductCards.forEach((card) => {
+    const productDetails = card.querySelector(".product-card-details").textContent.toLowerCase().replace(/\s+/g, " ");
+    const matches = Boolean(query) && productDetails.includes(query);
+    card.hidden = Boolean(query) && !matches;
+    if (matches) matchingAccessoryProductCount += 1;
   });
 
   if (matchingProductCount > 0) {
@@ -346,7 +396,20 @@ categorySearch.addEventListener("input", () => {
     if (query) setCasesCoversOpen(false);
   }
 
-  emptyMessage.hidden = visibleCategoryCount > 0 || matchingProductCount > 0 || matchingCaseProductCount > 0;
+  if (matchingAccessoryProductCount > 0) {
+    chargersPowerCategory.hidden = false;
+    resetAccessorySelection();
+    chargersPowerProducts.hidden = false;
+    chargersPowerCategory.setAttribute("aria-expanded", "true");
+    chargerTypeList.hidden = true;
+    chargerBrandProducts.hidden = false;
+    chargerProductHeading.textContent = "Search results";
+  } else {
+    resetAccessorySelection();
+    if (query && chargersPowerProducts.hidden === false) setChargersPowerOpen(false);
+  }
+
+  emptyMessage.hidden = visibleCategoryCount > 0 || matchingProductCount > 0 || matchingCaseProductCount > 0 || matchingAccessoryProductCount > 0;
 });
 
 smartPhonesCategory.addEventListener("click", () => {
@@ -369,6 +432,58 @@ casesCoversCategory.addEventListener("keydown", (event) => {
   }
 });
 closeCasesCoversButton.addEventListener("click", () => setCasesCoversOpen(false));
+chargersPowerCategory.addEventListener("click", () => {
+  setChargersPowerOpen(chargersPowerProducts.hidden);
+});
+chargersPowerCategory.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    setChargersPowerOpen(chargersPowerProducts.hidden);
+  }
+});
+closeChargersPowerButton.addEventListener("click", () => setChargersPowerOpen(false));
+chargerTypeList.addEventListener("click", (event) => {
+  const button = event.target.closest(".charger-type-button");
+  if (!button) return;
+
+  selectedAccessoryType = button.dataset.accessoryType;
+  button.setAttribute("aria-expanded", "true");
+  chargerTypeList.hidden = true;
+  chargerBrandPanel.hidden = false;
+  chargerBrandHeading.textContent = `${selectedAccessoryType} brands`;
+});
+backToChargerTypesButton.addEventListener("click", resetAccessorySelection);
+chargerBrandList.addEventListener("click", (event) => {
+  const button = event.target.closest(".charger-brand-button");
+  if (!button) return;
+
+  selectedAccessoryBrandButton = button;
+  chargerBrandPanel.hidden = true;
+  chargerBrandProducts.hidden = false;
+  chargerProductHeading.textContent = `${button.dataset.accessoryBrand} ${selectedAccessoryType}`;
+  button.setAttribute("aria-expanded", "true");
+
+  let visibleProductCount = 0;
+  chargerProductCards.forEach((card) => {
+    const matches = card.dataset.brand === button.dataset.accessoryBrand &&
+      card.dataset.accessoryType === selectedAccessoryType;
+    card.hidden = !matches;
+    if (matches) visibleProductCount += 1;
+  });
+  chargerProductGrid.hidden = visibleProductCount === 0;
+  chargerBrandEmpty.hidden = visibleProductCount > 0;
+  if (!visibleProductCount) {
+    chargerBrandEmpty.textContent = `No ${button.dataset.accessoryBrand} ${selectedAccessoryType.toLowerCase()} products are listed yet.`;
+  }
+});
+backToChargerBrandsButton.addEventListener("click", () => {
+  chargerBrandProducts.hidden = true;
+  chargerBrandPanel.hidden = false;
+  chargerBrandEmpty.hidden = true;
+  chargerProductGrid.hidden = false;
+  chargerBrandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+  selectedAccessoryBrandButton = null;
+});
 caseBrandList.addEventListener("click", (event) => {
   const button = event.target.closest(".case-brand-button");
   if (!button) return;
@@ -422,6 +537,11 @@ backToPhoneBrandsButton.addEventListener("click", () => {
 });
 
 const products = {
+  "oms-om425-charger": {
+    name: "OM425 Dual-Port Fast Charger – 25 W Max",
+    specification: "OMS dual-port fast charger, 25 W max",
+    price: 2500
+  },
   "galaxy-a07-4-64": {
     name: "Samsung Galaxy A07",
     specification: "4 GB RAM / 64 GB storage",
