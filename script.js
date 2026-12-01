@@ -542,6 +542,11 @@ const products = {
     specification: "OMS dual-port fast charger, 25 W max",
     price: 2500
   },
+  "oms-om423-charger": {
+    name: "OM423 Dual-Port Super Fast Charger – 20 W / 25 W",
+    specification: "OMS dual-port charger, 25 W PD 3.0 + 20 W QC 3.0",
+    price: 2500
+  },
   "galaxy-a07-4-64": {
     name: "Samsung Galaxy A07",
     specification: "4 GB RAM / 64 GB storage",
